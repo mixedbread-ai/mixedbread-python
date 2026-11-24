@@ -364,6 +364,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             state={"vendor": "Acme Inc"},
             questions={
@@ -559,6 +560,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
         )
         assert_matches_type(StoreListChunksResponse, store, path=["response"])
@@ -649,6 +651,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             facets=["author", "year", "author.name"],
             max_fields=1,
@@ -743,6 +746,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             stream=True,
             instructions="x",
@@ -841,6 +845,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             stream=True,
         )
@@ -1215,6 +1220,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             state={"vendor": "Acme Inc"},
             questions={
@@ -1410,6 +1416,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
         )
         assert_matches_type(StoreListChunksResponse, store, path=["response"])
@@ -1500,6 +1507,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             facets=["author", "year", "author.name"],
             max_fields=1,
@@ -1594,6 +1602,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             stream=True,
             instructions="x",
@@ -1692,6 +1701,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
+                "candidates_per_store": 3,
             },
             stream=True,
         )
