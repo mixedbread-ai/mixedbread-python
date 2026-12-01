@@ -218,7 +218,6 @@ class StoresResourceBase(SyncAPIResource):
         expires_after: Optional[ExpiresAfterParam] | Omit = omit,
         metadata: object | Omit = omit,
         tags: Optional[SequenceNotStr[str]] | Omit = omit,
-        config: Optional[store_update_params.Config] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -253,9 +252,6 @@ class StoresResourceBase(SyncAPIResource):
 
           tags: New tags for the store, replacing the current ones. Send an empty list to clear.
 
-          config: The store config fields an update may change: those that only decide what is
-              stored from now on.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -277,7 +273,6 @@ class StoresResourceBase(SyncAPIResource):
                     "expires_after": expires_after,
                     "metadata": metadata,
                     "tags": tags,
-                    "config": config,
                 },
                 store_update_params.StoreUpdateParams,
             ),
@@ -1120,7 +1115,6 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         expires_after: Optional[ExpiresAfterParam] | Omit = omit,
         metadata: object | Omit = omit,
         tags: Optional[SequenceNotStr[str]] | Omit = omit,
-        config: Optional[store_update_params.Config] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1155,9 +1149,6 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           tags: New tags for the store, replacing the current ones. Send an empty list to clear.
 
-          config: The store config fields an update may change: those that only decide what is
-              stored from now on.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1179,7 +1170,6 @@ class AsyncStoresResourceBase(AsyncAPIResource):
                     "expires_after": expires_after,
                     "metadata": metadata,
                     "tags": tags,
-                    "config": config,
                 },
                 store_update_params.StoreUpdateParams,
             ),
