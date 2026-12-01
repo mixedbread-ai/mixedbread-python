@@ -47,7 +47,10 @@ class TestStores:
             },
             metadata={},
             tags=["production", "docs"],
-            config={"contextualization": True},
+            config={
+                "contextualization": True,
+                "keep_chunk_files": True,
+            },
             file_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
         )
         assert_matches_type(Store, store, path=["response"])
@@ -135,6 +138,7 @@ class TestStores:
             },
             metadata={},
             tags=["string"],
+            config={"keep_chunk_files": True},
         )
         assert_matches_type(Store, store, path=["response"])
 
@@ -903,7 +907,10 @@ class TestAsyncStores:
             },
             metadata={},
             tags=["production", "docs"],
-            config={"contextualization": True},
+            config={
+                "contextualization": True,
+                "keep_chunk_files": True,
+            },
             file_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
         )
         assert_matches_type(Store, store, path=["response"])
@@ -991,6 +998,7 @@ class TestAsyncStores:
             },
             metadata={},
             tags=["string"],
+            config={"keep_chunk_files": True},
         )
         assert_matches_type(Store, store, path=["response"])
 
