@@ -39,16 +39,16 @@ class TestStores:
         store = client.stores.create(
             name="technical-documentation",
             description="Contains technical specifications and guides",
-            is_public=False,
+            is_public=True,
             license="license",
             expires_after={
                 "anchor": "last_active_at",
                 "days": 0,
             },
             metadata={},
-            tags=["production", "docs"],
+            tags=["string"],
             config={"contextualization": True},
-            file_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            file_ids=["string"],
         )
         assert_matches_type(Store, store, path=["response"])
 
@@ -177,10 +177,10 @@ class TestStores:
     @parametrize
     def test_method_list_with_all_params(self, client: Mixedbread) -> None:
         store = client.stores.list(
-            limit=10,
-            after="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            before="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            include_total=False,
+            limit=1,
+            after="after",
+            before="before",
+            include_total=True,
             q="x",
             tags=["string"],
         )
@@ -248,7 +248,7 @@ class TestStores:
     def test_method_copy(self, client: Mixedbread) -> None:
         store = client.stores.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
         )
         assert_matches_type(Store, store, path=["response"])
 
@@ -256,7 +256,7 @@ class TestStores:
     def test_method_copy_with_all_params(self, client: Mixedbread) -> None:
         store = client.stores.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
             description="description",
             metadata={},
             tags=["string"],
@@ -267,7 +267,7 @@ class TestStores:
     def test_raw_response_copy(self, client: Mixedbread) -> None:
         response = client.stores.with_raw_response.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
         )
 
         assert response.is_closed is True
@@ -279,7 +279,7 @@ class TestStores:
     def test_streaming_response_copy(self, client: Mixedbread) -> None:
         with client.stores.with_streaming_response.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -294,7 +294,7 @@ class TestStores:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `store_identifier` but received ''"):
             client.stores.with_raw_response.copy(
                 store_identifier="",
-                name="technical-documentation-copy",
+                name="x",
             )
 
     @parametrize
@@ -315,44 +315,11 @@ class TestStores:
         store = client.stores.decide(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             top_k=1,
             search_options={
                 "score_threshold": 0,
@@ -364,9 +331,9 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
-            state={"vendor": "Acme Inc"},
+            state="string",
             questions={
                 "foo": {
                     "type": "noul",
@@ -416,7 +383,7 @@ class TestStores:
     def test_method_grep(self, client: Mixedbread) -> None:
         store = client.stores.grep(
             store_identifiers=["string"],
-            pattern="ERR-\\d{4}",
+            pattern="x",
         )
         assert_matches_type(StoreGrepResponse, store, path=["response"])
 
@@ -426,46 +393,13 @@ class TestStores:
             x_mxbai_tool_ticket="X-Mxbai-Tool-Ticket",
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             top_k=1,
-            pattern="ERR-\\d{4}",
+            pattern="x",
             targets=["text"],
             case_sensitive=True,
             return_metadata=True,
@@ -476,7 +410,7 @@ class TestStores:
     def test_raw_response_grep(self, client: Mixedbread) -> None:
         response = client.stores.with_raw_response.grep(
             store_identifiers=["string"],
-            pattern="ERR-\\d{4}",
+            pattern="x",
         )
 
         assert response.is_closed is True
@@ -488,7 +422,7 @@ class TestStores:
     def test_streaming_response_grep(self, client: Mixedbread) -> None:
         with client.stores.with_streaming_response.grep(
             store_identifiers=["string"],
-            pattern="ERR-\\d{4}",
+            pattern="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -510,46 +444,13 @@ class TestStores:
         store = client.stores.list_chunks(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             top_k=1,
-            sort_by="price",
+            sort_by="string",
             search_options={
                 "score_threshold": 0,
                 "rewrite_query": True,
@@ -560,7 +461,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
         )
         assert_matches_type(StoreListChunksResponse, store, path=["response"])
@@ -601,45 +502,12 @@ class TestStores:
         store = client.stores.metadata_facets(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
-            query="how to configure SSL",
+            file_ids=[{}],
+            query="x",
             top_k=1,
             search_options={
                 "score_threshold": 0,
@@ -651,9 +519,9 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
-            facets=["author", "year", "author.name"],
+            facets=["string"],
             max_fields=1,
             max_values_per_field=1,
             max_files=1,
@@ -696,44 +564,11 @@ class TestStores:
         store = client.stores.question_answering(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             query="x",
             top_k=1,
             search_options={
@@ -746,7 +581,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
             stream=True,
             instructions="x",
@@ -785,7 +620,7 @@ class TestStores:
     def test_method_search(self, client: Mixedbread) -> None:
         store = client.stores.search(
             store_identifiers=["string"],
-            query="how to configure SSL",
+            query="string",
         )
         assert_matches_type(StoreSearchResponse, store, path=["response"])
 
@@ -795,45 +630,12 @@ class TestStores:
             x_mxbai_tool_ticket="X-Mxbai-Tool-Ticket",
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
-            query="how to configure SSL",
+            file_ids=[{}],
+            query="string",
             top_k=1,
             search_options={
                 "score_threshold": 0,
@@ -845,7 +647,7 @@ class TestStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
             stream=True,
         )
@@ -855,7 +657,7 @@ class TestStores:
     def test_raw_response_search(self, client: Mixedbread) -> None:
         response = client.stores.with_raw_response.search(
             store_identifiers=["string"],
-            query="how to configure SSL",
+            query="string",
         )
 
         assert response.is_closed is True
@@ -867,7 +669,7 @@ class TestStores:
     def test_streaming_response_search(self, client: Mixedbread) -> None:
         with client.stores.with_streaming_response.search(
             store_identifiers=["string"],
-            query="how to configure SSL",
+            query="string",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -895,16 +697,16 @@ class TestAsyncStores:
         store = await async_client.stores.create(
             name="technical-documentation",
             description="Contains technical specifications and guides",
-            is_public=False,
+            is_public=True,
             license="license",
             expires_after={
                 "anchor": "last_active_at",
                 "days": 0,
             },
             metadata={},
-            tags=["production", "docs"],
+            tags=["string"],
             config={"contextualization": True},
-            file_ids=["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
+            file_ids=["string"],
         )
         assert_matches_type(Store, store, path=["response"])
 
@@ -1033,10 +835,10 @@ class TestAsyncStores:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncMixedbread) -> None:
         store = await async_client.stores.list(
-            limit=10,
-            after="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            before="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            include_total=False,
+            limit=1,
+            after="after",
+            before="before",
+            include_total=True,
             q="x",
             tags=["string"],
         )
@@ -1104,7 +906,7 @@ class TestAsyncStores:
     async def test_method_copy(self, async_client: AsyncMixedbread) -> None:
         store = await async_client.stores.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
         )
         assert_matches_type(Store, store, path=["response"])
 
@@ -1112,7 +914,7 @@ class TestAsyncStores:
     async def test_method_copy_with_all_params(self, async_client: AsyncMixedbread) -> None:
         store = await async_client.stores.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
             description="description",
             metadata={},
             tags=["string"],
@@ -1123,7 +925,7 @@ class TestAsyncStores:
     async def test_raw_response_copy(self, async_client: AsyncMixedbread) -> None:
         response = await async_client.stores.with_raw_response.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
         )
 
         assert response.is_closed is True
@@ -1135,7 +937,7 @@ class TestAsyncStores:
     async def test_streaming_response_copy(self, async_client: AsyncMixedbread) -> None:
         async with async_client.stores.with_streaming_response.copy(
             store_identifier="store_identifier",
-            name="technical-documentation-copy",
+            name="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1150,7 +952,7 @@ class TestAsyncStores:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `store_identifier` but received ''"):
             await async_client.stores.with_raw_response.copy(
                 store_identifier="",
-                name="technical-documentation-copy",
+                name="x",
             )
 
     @parametrize
@@ -1171,44 +973,11 @@ class TestAsyncStores:
         store = await async_client.stores.decide(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             top_k=1,
             search_options={
                 "score_threshold": 0,
@@ -1220,9 +989,9 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
-            state={"vendor": "Acme Inc"},
+            state="string",
             questions={
                 "foo": {
                     "type": "noul",
@@ -1272,7 +1041,7 @@ class TestAsyncStores:
     async def test_method_grep(self, async_client: AsyncMixedbread) -> None:
         store = await async_client.stores.grep(
             store_identifiers=["string"],
-            pattern="ERR-\\d{4}",
+            pattern="x",
         )
         assert_matches_type(StoreGrepResponse, store, path=["response"])
 
@@ -1282,46 +1051,13 @@ class TestAsyncStores:
             x_mxbai_tool_ticket="X-Mxbai-Tool-Ticket",
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             top_k=1,
-            pattern="ERR-\\d{4}",
+            pattern="x",
             targets=["text"],
             case_sensitive=True,
             return_metadata=True,
@@ -1332,7 +1068,7 @@ class TestAsyncStores:
     async def test_raw_response_grep(self, async_client: AsyncMixedbread) -> None:
         response = await async_client.stores.with_raw_response.grep(
             store_identifiers=["string"],
-            pattern="ERR-\\d{4}",
+            pattern="x",
         )
 
         assert response.is_closed is True
@@ -1344,7 +1080,7 @@ class TestAsyncStores:
     async def test_streaming_response_grep(self, async_client: AsyncMixedbread) -> None:
         async with async_client.stores.with_streaming_response.grep(
             store_identifiers=["string"],
-            pattern="ERR-\\d{4}",
+            pattern="x",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1366,46 +1102,13 @@ class TestAsyncStores:
         store = await async_client.stores.list_chunks(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             top_k=1,
-            sort_by="price",
+            sort_by="string",
             search_options={
                 "score_threshold": 0,
                 "rewrite_query": True,
@@ -1416,7 +1119,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
         )
         assert_matches_type(StoreListChunksResponse, store, path=["response"])
@@ -1457,45 +1160,12 @@ class TestAsyncStores:
         store = await async_client.stores.metadata_facets(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
-            query="how to configure SSL",
+            file_ids=[{}],
+            query="x",
             top_k=1,
             search_options={
                 "score_threshold": 0,
@@ -1507,9 +1177,9 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
-            facets=["author", "year", "author.name"],
+            facets=["string"],
             max_fields=1,
             max_values_per_field=1,
             max_files=1,
@@ -1552,44 +1222,11 @@ class TestAsyncStores:
         store = await async_client.stores.question_answering(
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
+            file_ids=[{}],
             query="x",
             top_k=1,
             search_options={
@@ -1602,7 +1239,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
             stream=True,
             instructions="x",
@@ -1641,7 +1278,7 @@ class TestAsyncStores:
     async def test_method_search(self, async_client: AsyncMixedbread) -> None:
         store = await async_client.stores.search(
             store_identifiers=["string"],
-            query="how to configure SSL",
+            query="string",
         )
         assert_matches_type(StoreSearchResponse, store, path=["response"])
 
@@ -1651,45 +1288,12 @@ class TestAsyncStores:
             x_mxbai_tool_ticket="X-Mxbai-Tool-Ticket",
             store_identifiers=["string"],
             filters={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
-            file_ids=["123e4567-e89b-12d3-a456-426614174000", "123e4567-e89b-12d3-a456-426614174001"],
-            query="how to configure SSL",
+            file_ids=[{}],
+            query="string",
             top_k=1,
             search_options={
                 "score_threshold": 0,
@@ -1701,7 +1305,7 @@ class TestAsyncStores:
                     "field": "file_id",
                     "per_value": 1,
                 },
-                "candidates_per_store": 3,
+                "candidates_per_store": 1,
             },
             stream=True,
         )
@@ -1711,7 +1315,7 @@ class TestAsyncStores:
     async def test_raw_response_search(self, async_client: AsyncMixedbread) -> None:
         response = await async_client.stores.with_raw_response.search(
             store_identifiers=["string"],
-            query="how to configure SSL",
+            query="string",
         )
 
         assert response.is_closed is True
@@ -1723,7 +1327,7 @@ class TestAsyncStores:
     async def test_streaming_response_search(self, async_client: AsyncMixedbread) -> None:
         async with async_client.stores.with_streaming_response.search(
             store_identifiers=["string"],
-            query="how to configure SSL",
+            query="string",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

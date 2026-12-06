@@ -12,16 +12,16 @@ __all__ = ["StoreCopyParams"]
 
 class StoreCopyParams(TypedDict, total=False):
     name: Required[str]
-    """Name for the copy.
+    """Name of the new store.
 
     Can only contain lowercase letters, numbers, periods (.), and hyphens (-).
     """
 
     description: Optional[str]
-    """Description of the copy; defaults to the source store's description"""
+    """Description of the new store; the source's when omitted"""
 
     metadata: object
-    """Metadata for the copy; defaults to the source store's metadata"""
+    """Metadata of the new store; the source's when omitted"""
 
     tags: Optional[SequenceNotStr[str]]
-    """Tags for the copy; defaults to the source store's tags"""
+    """Tags of the new store; the source's when omitted"""

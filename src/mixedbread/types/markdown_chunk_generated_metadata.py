@@ -33,6 +33,7 @@ class MarkdownChunkGeneratedMetadata(BaseModel):
     file_extension: Optional[str] = None
 
     frontmatter: Optional[Dict[str, object]] = None
+    """The document's frontmatter; when none was parsed, the chunk's extra keys."""
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

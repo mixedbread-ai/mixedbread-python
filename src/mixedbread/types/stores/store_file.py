@@ -36,7 +36,7 @@ class StoreFile(BaseModel):
     external_id: Optional[str] = None
     """External identifier for this file in the store"""
 
-    status: Optional[StoreFileStatus] = None
+    status: StoreFileStatus
     """Processing status of the file"""
 
     last_error: Optional[object] = None
@@ -60,11 +60,11 @@ class StoreFile(BaseModel):
     config: Optional[StoreFileConfig] = None
     """Configuration for a file."""
 
-    object: Optional[Literal["store.file"]] = None
+    object: Literal["store.file"]
     """Type of the object"""
 
     chunks: Optional[List[Chunk]] = None
-    """chunks"""
+    """Array of text input chunks"""
 
     content_url: str
     """Presigned URL for file content"""

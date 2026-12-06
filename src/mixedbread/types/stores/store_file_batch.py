@@ -10,7 +10,7 @@ __all__ = ["StoreFileBatch", "Data", "DataError"]
 
 
 class DataError(BaseModel):
-    """Why an item was not added, with the error code the single-file endpoint returns."""
+    """Why the item was not added"""
 
     code: str
     """Error code"""
@@ -29,24 +29,17 @@ class Data(BaseModel):
     """External identifier the item named"""
 
     status: Optional[StoreFileStatus] = None
-    """The lifecycle of a unit of background work.
-
-    One vocabulary for every job family. The database keeps a separate enum type per
-    table (``parsing_job_status``, ``store_file_status``, ...) but they all carry
-    these values, so the aliases below are this enum rather than copies of
-    it. :class:`SyncStatus` is this set plus ``IDLE`` for connectors, which have a
-    resting state between runs.
-    """
+    """Status of the created store file"""
 
     error: Optional[DataError] = None
-    """Why an item was not added, with the error code the single-file endpoint returns."""
+    """Why the item was not added"""
 
 
 class StoreFileBatch(BaseModel):
-    """Outcome of adding a batch of files to a store."""
+    """The outcome of a file batch."""
 
     data: List[Data]
     """Outcome of each item, in request order"""
 
-    object: Optional[Literal["store.file_batch"]] = None
+    object: Literal["store.file_batch"]
     """Type of the object"""

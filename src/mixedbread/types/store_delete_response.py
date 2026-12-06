@@ -1,6 +1,5 @@
 # File generated from our OpenAPI spec by sdkgen. See CONTRIBUTING.md for details.
 
-from typing import Optional
 from typing_extensions import Literal
 
 from .._models import BaseModel
@@ -17,5 +16,5 @@ class StoreDeleteResponse(BaseModel):
     deleted: bool
     """Whether the deletion was successful"""
 
-    object: Optional[Literal["store"]] = None
+    object: Literal["store"]
     """Type of the deleted object"""

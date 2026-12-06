@@ -61,4 +61,4 @@ class VideoURLInputChunk(BaseModel):
     """summary of the video"""
 
     video_url: Optional[VideoURL] = None
-    """Model for video URL validation."""
+    """Video URL"""

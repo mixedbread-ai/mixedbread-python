@@ -95,6 +95,8 @@ __all__ = [
 
 
 class MessageSystemMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -109,6 +111,8 @@ class MessageSystemMessage(TypedDict, total=False):
 
 
 class MessageDeveloperMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -123,6 +127,8 @@ class MessageDeveloperMessage(TypedDict, total=False):
 
 
 class MessageUserMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -137,6 +143,8 @@ class MessageUserMessage(TypedDict, total=False):
 
 
 class MessageAssistantMessageInputContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -218,6 +226,8 @@ class MessageAssistantMessageInput(TypedDict, total=False):
 
 
 class MessageToolMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -705,6 +715,8 @@ ResponseFormat: TypeAlias = Union[
 
 
 class PreviousMessageSystemMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -724,6 +736,8 @@ class PreviousMessageSystemMessage(TypedDict, total=False):
 
 
 class PreviousMessageDeveloperMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -743,6 +757,8 @@ class PreviousMessageDeveloperMessage(TypedDict, total=False):
 
 
 class PreviousMessageUserMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -762,6 +778,8 @@ class PreviousMessageUserMessage(TypedDict, total=False):
 
 
 class PreviousMessageAssistantMessageInputContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -849,6 +867,8 @@ class PreviousMessageAssistantMessageInput(TypedDict, total=False):
 
 
 class PreviousMessageToolMessageContentUnionMember1(TypedDict, total=False):
+    """One text part of a message's content."""
+
     type: Literal["text"]
 
     text: Required[str]
@@ -885,7 +905,12 @@ class ContextManagementEdit(TypedDict, total=False):
 
 
 class ContextManagement(TypedDict, total=False):
-    """Opt-in context editing for one completion (Mixedbread extension)."""
+    """Opt-in context editing (Mixedbread extension).
+
+    Declaring the prune_context edit gives the model a tool to clear stale tool
+    results as the conversation approaches the context window; accepted with any
+    tool set, a no-op when nothing prunable accumulates
+    """
 
     edits: Required[Iterable[ContextManagementEdit]]
     """The context edits enabled for this completion"""
@@ -958,7 +983,12 @@ class ChatCreateCompletionParams(TypedDict, total=False):
     """
 
     context_management: Optional[ContextManagement]
-    """Opt-in context editing for one completion (Mixedbread extension)."""
+    """Opt-in context editing (Mixedbread extension).
+
+    Declaring the prune_context edit gives the model a tool to clear stale tool
+    results as the conversation approaches the context window; accepted with any
+    tool set, a no-op when nothing prunable accumulates
+    """
 
     parallel_tool_calls: bool
     """

@@ -8,7 +8,7 @@ __all__ = ["StoreMetadataFacetsResponse"]
 
 
 class StoreMetadataFacetsResponse(BaseModel):
-    """Represents metadata facets for a store."""
+    """Metadata facets, keyed by field."""
 
     facets: Dict[str, Dict[str, object]]
     """Metadata facets"""

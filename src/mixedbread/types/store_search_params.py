@@ -48,12 +48,7 @@ class StoreSearchParams(TypedDict, total=False):
     """Search configuration options"""
 
     stream: bool
-    """
-    When true, return the search as a server-sent event stream: live agentic-search
-    trace events when the search is agentic, and nothing before the results
-    otherwise. A successful stream ends with a search.completed event containing the
-    final search response, followed by [DONE].
-    """
+    """Whether to stream the agentic search results."""
 
 
 FiltersUnionMember2: TypeAlias = Union[SearchFilter, SearchFilterCondition]

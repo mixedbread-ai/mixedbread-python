@@ -10,7 +10,7 @@ __all__ = ["FileListResponse", "Pagination"]
 
 
 class Pagination(BaseModel):
-    """Response model for cursor-based pagination."""
+    """The pagination part of a list response."""
 
     has_more: bool
     """
@@ -40,10 +40,12 @@ class Pagination(BaseModel):
 
 
 class FileListResponse(BaseModel):
-    pagination: Pagination
-    """Response model for cursor-based pagination."""
+    """A page of store files."""
 
-    object: Optional[Literal["list"]] = None
+    pagination: Pagination
+    """The pagination part of a list response."""
+
+    object: Literal["list"]
     """The object type of the response"""
 
     data: List[StoreFile]

@@ -11,8 +11,8 @@ class Usage(BaseModel):
     prompt_tokens: int
     """The number of tokens used for the prompt"""
 
-    total_tokens: int
-    """The total number of tokens used"""
-
     completion_tokens: Optional[int] = None
     """The number of tokens used for the completion"""
+
+    total_tokens: int
+    """The total number of tokens used"""

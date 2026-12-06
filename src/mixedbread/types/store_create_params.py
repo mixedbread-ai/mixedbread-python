@@ -26,7 +26,7 @@ class StoreCreateParams(TypedDict, total=False):
     """Whether the store can be accessed by anyone with valid login credentials"""
 
     license: Optional[str]
-    """License for public stores"""
+    """The license under which the store's content may be used"""
 
     expires_after: Optional[ExpiresAfterParam]
     """Represents an expiration policy for a store."""
@@ -35,7 +35,10 @@ class StoreCreateParams(TypedDict, total=False):
     """Optional metadata key-value pairs"""
 
     tags: SequenceNotStr[str]
-    """Tags for organizing stores. Trimmed, lowercased and deduplicated."""
+    """Tags to organize the store and scope access to it.
+
+    Each tag is trimmed, lowercased and deduplicated.
+    """
 
     config: Optional[StoreConfigParam]
     """Configuration for a store."""

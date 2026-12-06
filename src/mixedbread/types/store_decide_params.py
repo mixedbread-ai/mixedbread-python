@@ -35,17 +35,10 @@ class StoreDecideParams(TypedDict, total=False):
     """Number of chunks retrieved for each question"""
 
     search_options: StoreChunkSearchOptionsParam
-    """
-    Options for each question's search; rerank defaults to true and agentic is not
-    supported. Probabilities are comparable only between calls that use the same
-    options
-    """
+    """Search configuration options; reranking is on unless disabled"""
 
     state: Union[str, Dict[str, object], SequenceNotStr[str], None]
-    """
-    Optional context shared by all questions, such as the subject they are about; it
-    also steers the search
-    """
+    """Context shared by all questions: a text, an object or a list of texts."""
 
     questions: Required[Dict[str, QuestionsValue]]
     """The questions, keyed by name"""

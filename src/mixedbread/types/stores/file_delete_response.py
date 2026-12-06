@@ -1,6 +1,5 @@
 # File generated from our OpenAPI spec by sdkgen. See CONTRIBUTING.md for details.
 
-from typing import Optional
 from typing_extensions import Literal
 
 from ..._models import BaseModel
@@ -14,8 +13,8 @@ class FileDeleteResponse(BaseModel):
     id: str
     """ID of the deleted file"""
 
-    deleted: Optional[bool] = None
+    deleted: bool
     """Whether the deletion was successful"""
 
-    object: Optional[Literal["store.file"]] = None
+    object: Literal["store.file"]
     """Type of the deleted object"""

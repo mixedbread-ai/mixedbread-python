@@ -13,29 +13,26 @@ __all__ = ["Store", "CopyState"]
 
 
 class CopyState(BaseModel):
-    """
-    Progress of a store copy, present on both the source and the target while it
-    runs.
-    """
+    """Set while the store is being copied from or into, and when a copy into it failed"""
 
     role: Literal["source", "target"]
-    """Whether this store is copied from or into"""
+    """Whether this store is the source or the target of the copy"""
 
     status: Literal["in_progress", "failed"]
-    """Progress of the copy"""
+    """Status of the copy"""
 
     peer_store_id: str
-    """The other store of the copy"""
+    """ID of the other store of the copy"""
 
     started_at: datetime
-    """When the copy was requested"""
+    """When the copy started"""
 
     error: Optional[str] = None
-    """Why the copy failed, when it did"""
+    """Why the copy failed"""
 
 
 class Store(BaseModel):
-    """Model representing a store with its metadata and timestamps."""
+    """Model representing a store with its base configuration."""
 
     id: str
     """Unique identifier for the store"""
@@ -46,31 +43,31 @@ class Store(BaseModel):
     description: Optional[str] = None
     """Detailed description of the store's purpose and contents"""
 
-    is_public: Optional[bool] = None
+    is_public: bool
     """Whether the store can be accessed by anyone with valid login credentials"""
 
     license: Optional[str] = None
-    """License for public stores"""
+    """The license under which the store's content may be used"""
 
     metadata: Optional[object] = None
     """Additional metadata associated with the store"""
 
-    tags: Optional[List[str]] = None
-    """Tags for organizing stores"""
+    tags: List[str]
+    """Tags that organize the store and scope access to it"""
 
     config: Optional[StoreConfig] = None
-    """Configuration for a store."""
+    """Configuration settings for the store"""
 
     bucket_id: Optional[str] = None
     """Customer bucket backing this store's storage; null = platform default"""
 
-    file_counts: Optional[FileCounts] = None
+    file_counts: FileCounts
     """Counts of files in different states"""
 
     expires_after: Optional[ExpiresAfter] = None
-    """Represents an expiration policy for a store."""
+    """Optional expiration policy"""
 
-    status: Optional[Literal["expired", "in_progress", "completed", "failed"]] = None
+    status: Literal["expired", "in_progress", "completed", "failed"]
     """Processing status of the store"""
 
     created_at: datetime
@@ -82,20 +79,17 @@ class Store(BaseModel):
     last_active_at: Optional[datetime] = None
     """Timestamp when the store was last used"""
 
-    usage_bytes: Optional[int] = None
+    usage_bytes: int
     """Total storage usage in bytes"""
 
-    usage_tokens: Optional[int] = None
+    usage_tokens: int
     """Total storage usage in tokens"""
 
     expires_at: Optional[datetime] = None
     """Optional expiration timestamp for the store"""
 
     copy_state: Optional[CopyState] = None
-    """
-    Progress of a store copy, present on both the source and the target while it
-    runs.
-    """
+    """Set while the store is being copied from or into, and when a copy into it failed"""
 
-    object: Optional[Literal["store"]] = None
+    object: Literal["store"]
     """Type of the object"""

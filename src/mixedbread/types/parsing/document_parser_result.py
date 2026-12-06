@@ -26,5 +26,5 @@ class DocumentParserResult(BaseModel):
     chunks: List[Chunk]
     """List of extracted chunks from the document"""
 
-    page_sizes: Optional[List[List[object]]] = None
+    page_sizes: Optional[List[List[int]]] = None
     """List of (width, height) tuples for each page"""

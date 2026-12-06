@@ -13,27 +13,30 @@ __all__ = ["ImageChunkGeneratedMetadata", "Layout", "LayoutElement"]
 class LayoutElement(BaseModel):
     """A single detected layout element and its location on the page image."""
 
-    bbox: List[object]
+    bbox: List[float]
+    """`[x1, y1, x2, y2]` in page-image pixel space."""
 
     type: str
+    """The element type, e.g. "table", "figure", "text"."""
 
     text: Optional[str] = None
 
     category: Optional[str] = None
+    """The layout detector's finer category (e.g.
+
+    "caption", "chart"); unset on pages parsed before it existed, and then left out
+    so the stored shape is kept.
+    """
 
     heading_level: Optional[int] = None
+    """
+    A section header's level below the title; unset on pages parsed before it
+    existed.
+    """
 
 
 class Layout(BaseModel):
-    """Per-page layout for chunks parsed in high-quality (visual) mode.
-
-    ``elements`` are ordered by reading order (list position == reading order).
-    ``width``/``height`` are the page-image dimensions the ``bbox`` coords are
-    relative to, so consumers can normalize/render without a second fetch.
-
-    Layout is part of the generated metadata payload and is returned with the chunk
-    whenever present.
-    """
+    """Populated in high-quality mode."""
 
     width: Optional[int] = None
 
@@ -56,15 +59,7 @@ class ImageChunkGeneratedMetadata(BaseModel):
     file_extension: Optional[str] = None
 
     layout: Optional[Layout] = None
-    """Per-page layout for chunks parsed in high-quality (visual) mode.
-
-    ``elements`` are ordered by reading order (list position == reading order).
-    ``width``/``height`` are the page-image dimensions the ``bbox`` coords are
-    relative to, so consumers can normalize/render without a second fetch.
-
-    Layout is part of the generated metadata payload and is returned with the chunk
-    whenever present.
-    """
+    """Populated in high-quality mode."""
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

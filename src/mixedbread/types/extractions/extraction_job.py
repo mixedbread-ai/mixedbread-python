@@ -38,7 +38,7 @@ class ExtractionJob(BaseModel):
     """Current status of the job"""
 
     result: Optional[ExtractionResult] = None
-    """The result of an extraction job."""
+    """The extraction results if completed"""
 
     error: Optional[Dict[str, object]] = None
     """Error information if failed"""

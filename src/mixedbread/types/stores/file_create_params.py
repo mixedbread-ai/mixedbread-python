@@ -27,4 +27,8 @@ class FileCreateParams(TypedDict, total=False):
     """ID of the file to add"""
 
     experimental: Optional[StoreFileConfigParam]
-    """Configuration for a file."""
+    """Strategy for adding the file.
+
+    This field is deprecated. Please use the top-level 'config' field instead. If
+    this is provided, it will override the top-level 'config' field.
+    """

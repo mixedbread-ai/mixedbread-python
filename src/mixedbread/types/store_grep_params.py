@@ -34,17 +34,16 @@ class StoreGrepParams(TypedDict, total=False):
     """Number of results to return"""
 
     pattern: Required[str]
-    """Regular expression (RE2 syntax) matched against chunk text"""
+    """RE2 regular expression matched against chunk content."""
 
     targets: List[Literal["text", "generated"]]
-    """Chunk content groups to match against.
-
-    `text` matches the original text of text chunks; `generated` matches
-    ingestion-derived fields (transcription, OCR text, summaries).
+    """
+    Chunk content groups to match against: `text` (original text) and/or `generated`
+    (OCR, transcription and summary).
     """
 
     case_sensitive: bool
-    """Whether the regular expression is case-sensitive"""
+    """Whether the pattern is case-sensitive"""
 
     return_metadata: bool
     """Whether to return file metadata"""

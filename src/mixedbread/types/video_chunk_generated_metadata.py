@@ -16,6 +16,7 @@ class SpeakerTurn(BaseModel):
     text: str
 
     start_time_seconds: Optional[float] = None
+    """Seconds from the start of the file, like the chunk's own `start_time_seconds`."""
 
     end_time_seconds: Optional[float] = None
 
@@ -42,6 +43,7 @@ class VideoChunkGeneratedMetadata(BaseModel):
     bpm: Optional[int] = None
 
     speakers: Optional[List[str]] = None
+    """Set when the whole file was transcribed with speaker labels; absent otherwise."""
 
     speaker_count: Optional[int] = None
 

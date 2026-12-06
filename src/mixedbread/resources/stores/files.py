@@ -66,14 +66,8 @@ class FilesResourceBase(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFile:
-        """Upload a file to a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_add_params: The file
-        to add to the store.
-
-        Returns: VectorStoreFile: The uploaded file details.
+        """
+        Upload file to store
 
         Args:
           store_identifier: The ID or name of the store
@@ -88,7 +82,9 @@ class FilesResourceBase(SyncAPIResource):
 
           file_id: ID of the file to add
 
-          experimental: Configuration for a file.
+          experimental: Strategy for adding the file. This field is deprecated. Please use the top-level
+              'config' field instead. If this is provided, it will override the top-level
+              'config' field.
 
           extra_headers: Send extra headers
 
@@ -132,14 +128,8 @@ class FilesResourceBase(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFile:
-        """Get a file from a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_id: The ID or name of
-        the file. options: Get file options.
-
-        Returns: VectorStoreFile: The file details.
+        """
+        Get store file
 
         Args:
           store_identifier: The ID or name of the store
@@ -190,14 +180,8 @@ class FilesResourceBase(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFile:
-        """Update metadata on a file within a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_identifier: The ID or
-        name of the file to update. update_params: Metadata update payload.
-
-        Returns: StoreFile: The updated file details.
+        """
+        Update store file metadata
 
         Args:
           store_identifier: The ID or name of the store
@@ -252,12 +236,7 @@ class FilesResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FileListResponse:
         """
-        List files indexed in a vector store with pagination and metadata filter.
-
-        Args: vector_store_identifier: The ID or name of the vector store pagination:
-        Pagination parameters and metadata filter
-
-        Returns: VectorStoreFileListResponse: Paginated list of vector store files
+        List store files with metadata filter
 
         Args:
           store_identifier: The ID or name of the store
@@ -274,7 +253,7 @@ class FilesResourceBase(SyncAPIResource):
 
           sort_by: Field to order the files by
 
-          sort_order: Direction of the sort
+          sort_order: Order direction
 
           statuses: Status to filter by
 
@@ -326,14 +305,8 @@ class FilesResourceBase(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FileDeleteResponse:
-        """Delete a file from a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_id: The ID or name of
-        the file to delete.
-
-        Returns: VectorStoreFileDeleted: The deleted file details.
+        """
+        Delete store file
 
         Args:
           store_identifier: The ID or name of the store
@@ -402,14 +375,8 @@ class AsyncFilesResourceBase(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFile:
-        """Upload a file to a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_add_params: The file
-        to add to the store.
-
-        Returns: VectorStoreFile: The uploaded file details.
+        """
+        Upload file to store
 
         Args:
           store_identifier: The ID or name of the store
@@ -424,7 +391,9 @@ class AsyncFilesResourceBase(AsyncAPIResource):
 
           file_id: ID of the file to add
 
-          experimental: Configuration for a file.
+          experimental: Strategy for adding the file. This field is deprecated. Please use the top-level
+              'config' field instead. If this is provided, it will override the top-level
+              'config' field.
 
           extra_headers: Send extra headers
 
@@ -468,14 +437,8 @@ class AsyncFilesResourceBase(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFile:
-        """Get a file from a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_id: The ID or name of
-        the file. options: Get file options.
-
-        Returns: VectorStoreFile: The file details.
+        """
+        Get store file
 
         Args:
           store_identifier: The ID or name of the store
@@ -526,14 +489,8 @@ class AsyncFilesResourceBase(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFile:
-        """Update metadata on a file within a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_identifier: The ID or
-        name of the file to update. update_params: Metadata update payload.
-
-        Returns: StoreFile: The updated file details.
+        """
+        Update store file metadata
 
         Args:
           store_identifier: The ID or name of the store
@@ -588,12 +545,7 @@ class AsyncFilesResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FileListResponse:
         """
-        List files indexed in a vector store with pagination and metadata filter.
-
-        Args: vector_store_identifier: The ID or name of the vector store pagination:
-        Pagination parameters and metadata filter
-
-        Returns: VectorStoreFileListResponse: Paginated list of vector store files
+        List store files with metadata filter
 
         Args:
           store_identifier: The ID or name of the store
@@ -610,7 +562,7 @@ class AsyncFilesResourceBase(AsyncAPIResource):
 
           sort_by: Field to order the files by
 
-          sort_order: Direction of the sort
+          sort_order: Order direction
 
           statuses: Status to filter by
 
@@ -662,14 +614,8 @@ class AsyncFilesResourceBase(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> FileDeleteResponse:
-        """Delete a file from a store.
-
-        Args: store_identifier: The ID or name of the store.
-
-        file_id: The ID or name of
-        the file to delete.
-
-        Returns: VectorStoreFileDeleted: The deleted file details.
+        """
+        Delete store file
 
         Args:
           store_identifier: The ID or name of the store

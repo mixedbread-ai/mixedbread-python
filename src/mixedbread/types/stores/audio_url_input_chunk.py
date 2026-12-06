@@ -61,7 +61,7 @@ class AudioURLInputChunk(BaseModel):
     """summary of the audio"""
 
     audio_url: Optional[AudioURL] = None
-    """Model for audio URL validation."""
+    """Audio URL"""
 
     sampling_rate: int
     """The sampling rate of the audio."""

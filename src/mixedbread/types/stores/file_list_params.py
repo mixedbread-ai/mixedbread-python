@@ -35,7 +35,7 @@ class FileListParams(TypedDict, total=False):
     """Field to order the files by"""
 
     sort_order: Literal["asc", "desc"]
-    """Direction of the sort"""
+    """Order direction"""
 
     statuses: Optional[List[StoreFileStatus]]
     """Status to filter by"""

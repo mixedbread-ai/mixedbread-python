@@ -44,22 +44,13 @@ class StoreQuestionAnsweringParams(TypedDict, total=False):
     """
 
     top_k: Optional[int]
-    """Maximum number of results to return.
-
-    When omitted or null, agentic search returns all chunks selected by the agent
-    without a final-result cap; non-agentic search returns up to 10. Required when
-    strict_top_k is true.
-    """
+    """Maximum number of results to return."""
 
     search_options: StoreChunkSearchOptionsParam
     """Search configuration options"""
 
     stream: bool
-    """
-    Internal: when set, the response is a server-sent event stream of the retrieved
-    chunks, live trace events, and finally the answer. Used by the Mixedbread
-    playground; not part of the documented public API.
-    """
+    """Whether to stream the answer"""
 
     instructions: Optional[str]
     """

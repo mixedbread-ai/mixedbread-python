@@ -21,11 +21,13 @@ class Data(BaseModel):
     input: Optional[object] = None
     """The input document."""
 
-    object: Optional[Literal["rank_result"]] = None
+    object: Literal["rank_result"]
     """The object type."""
 
 
 class RerankResponse(BaseModel):
+    """The reranked documents of a request."""
+
     usage: Usage
     """The usage of the model"""
 
@@ -35,7 +37,7 @@ class RerankResponse(BaseModel):
     data: List[Data]
     """The ranked documents."""
 
-    object: Optional[Literal["list"]] = None
+    object: Literal["list"]
     """The object type of the response"""
 
     top_k: int

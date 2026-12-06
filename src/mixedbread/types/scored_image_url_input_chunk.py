@@ -85,4 +85,4 @@ class ScoredImageURLInputChunk(BaseModel):
     """summary of the image"""
 
     image_url: Optional[ImageURLOutput] = None
-    """Model for image URL validation."""
+    """Image URL"""

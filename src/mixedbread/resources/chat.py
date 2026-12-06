@@ -73,25 +73,8 @@ class ChatResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ChatCreateCompletionResponse:
         """
-        Create a chat completion, optionally grounded in the caller's stores.
-
         Supports the OpenAI Chat Completions API subset: a message list, function tools,
-        streaming via server-sent events, and persistence via `store`. A request without
-        hosted tools is one generation over exactly what was sent: no instructions,
-        tools, or turns are added. The `previous_completion_id` groups stored turns into
-        a conversation and restores the full model context; callers normally send only
-        the new suffix. (`previous_messages` and `terminal_tool_name` are deprecated:
-        resend the full edited history in `messages` instead.) Retrieval is opt-in:
-        declare the hosted store tools (`store_search`, `store_grep`,
-        `store_list_chunks`, `store_metadata_facets`, `list_stores`) in `tools` to let
-        the model search, grep, filter, and read the caller's stores server-side, scoped
-        by each declaration. Those executions are reported in the `hosted_tool_calls`
-        extension field (and as extra streaming chunks), with chunk results included
-        only for the requested `include` keys. A model call to a caller-declared
-        function tool ends the completion with `tool_calls` on the choice message
-        (finish_reason `tool_calls`); execute the functions and continue the
-        conversation by appending the assistant message and the matching `tool` messages
-        to the next request.
+        streaming via server-sent events, and persistence via `store`.
 
         Args:
           messages: The conversation, or its new suffix when continuing a stored completion
@@ -126,7 +109,10 @@ class ChatResource(SyncAPIResource):
           max_tool_calls: Maximum number of server-handled tool calls (store tools and prune_context)
               executed for this completion; ignored when none are declared
 
-          context_management: Opt-in context editing for one completion (Mixedbread extension).
+          context_management: Opt-in context editing (Mixedbread extension). Declaring the prune_context edit
+              gives the model a tool to clear stale tool results as the conversation
+              approaches the context window; accepted with any tool set, a no-op when nothing
+              prunable accumulates
 
           parallel_tool_calls: Whether the model may call multiple tools in one turn; when false, at most one
               is honored
@@ -225,25 +211,8 @@ class AsyncChatResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ChatCreateCompletionResponse:
         """
-        Create a chat completion, optionally grounded in the caller's stores.
-
         Supports the OpenAI Chat Completions API subset: a message list, function tools,
-        streaming via server-sent events, and persistence via `store`. A request without
-        hosted tools is one generation over exactly what was sent: no instructions,
-        tools, or turns are added. The `previous_completion_id` groups stored turns into
-        a conversation and restores the full model context; callers normally send only
-        the new suffix. (`previous_messages` and `terminal_tool_name` are deprecated:
-        resend the full edited history in `messages` instead.) Retrieval is opt-in:
-        declare the hosted store tools (`store_search`, `store_grep`,
-        `store_list_chunks`, `store_metadata_facets`, `list_stores`) in `tools` to let
-        the model search, grep, filter, and read the caller's stores server-side, scoped
-        by each declaration. Those executions are reported in the `hosted_tool_calls`
-        extension field (and as extra streaming chunks), with chunk results included
-        only for the requested `include` keys. A model call to a caller-declared
-        function tool ends the completion with `tool_calls` on the choice message
-        (finish_reason `tool_calls`); execute the functions and continue the
-        conversation by appending the assistant message and the matching `tool` messages
-        to the next request.
+        streaming via server-sent events, and persistence via `store`.
 
         Args:
           messages: The conversation, or its new suffix when continuing a stored completion
@@ -278,7 +247,10 @@ class AsyncChatResource(AsyncAPIResource):
           max_tool_calls: Maximum number of server-handled tool calls (store tools and prune_context)
               executed for this completion; ignored when none are declared
 
-          context_management: Opt-in context editing for one completion (Mixedbread extension).
+          context_management: Opt-in context editing (Mixedbread extension). Declaring the prune_context edit
+              gives the model a tool to clear stale tool results as the conversation
+              approaches the context window; accepted with any tool set, a no-op when nothing
+              prunable accumulates
 
           parallel_tool_calls: Whether the model may call multiple tools in one turn; when false, at most one
               is honored

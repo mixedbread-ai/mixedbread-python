@@ -111,12 +111,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
         """
-        Create a new vector store.
-
-        Args: vector_store_create: VectorStoreCreate object containing the name,
-        description, and metadata.
-
-        Returns: VectorStore: The response containing the created vector store details.
+        Create a store
 
         Args:
           name: Name for the new store. Can only contain lowercase letters, numbers, periods
@@ -126,13 +121,14 @@ class StoresResourceBase(SyncAPIResource):
 
           is_public: Whether the store can be accessed by anyone with valid login credentials
 
-          license: License for public stores
+          license: The license under which the store's content may be used
 
           expires_after: Represents an expiration policy for a store.
 
           metadata: Optional metadata key-value pairs
 
-          tags: Tags for organizing stores. Trimmed, lowercased and deduplicated.
+          tags: Tags to organize the store and scope access to it. Each tag is trimmed,
+              lowercased and deduplicated.
 
           config: Configuration for a store.
 
@@ -180,11 +176,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
         """
-        Get a store by ID or name.
-
-        Args: store_identifier: The ID or name of the store to retrieve.
-
-        Returns: Store: The response containing the store details.
+        Get a store
 
         Args:
           store_identifier: The ID or name of the store
@@ -225,14 +217,8 @@ class StoresResourceBase(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
-        """Update a store by ID or name.
-
-        Args: store_identifier: The ID or name of the store to update.
-
-        store_update:
-        StoreCreate object containing the name, description, and metadata.
-
-        Returns: Store: The response containing the updated store details.
+        """
+        Update a store
 
         Args:
           store_identifier: The ID or name of the store
@@ -244,13 +230,14 @@ class StoresResourceBase(SyncAPIResource):
 
           is_public: Whether the store can be accessed by anyone with valid login credentials
 
-          license: License for public stores
+          license: The license under which the store's content may be used
 
           expires_after: Represents an expiration policy for a store.
 
           metadata: Optional metadata key-value pairs
 
-          tags: New tags for the store, replacing the current ones. Send an empty list to clear.
+          tags: Replaces the store's tags when set. Each tag is trimmed, lowercased and
+              deduplicated.
 
           extra_headers: Send extra headers
 
@@ -299,11 +286,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncCursor[Store]:
         """
-        List all stores with optional search and tag filter.
-
-        Args: options: The pagination options, search query and tag filter.
-
-        Returns: StoreListResponse: The list of stores.
+        List stores
 
         Args:
           limit: Maximum number of items to return per page (1-100)
@@ -363,14 +346,10 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreDeleteResponse:
         """
-        Delete a store by ID or name.
-
-        Args: store_identifier: The ID or name of the store to delete.
-
-        Returns: Store: The response containing the deleted store details.
+        Delete a store
 
         Args:
-          store_identifier: The ID or name of the store to delete
+          store_identifier: The ID or name of the store
 
           extra_headers: Send extra headers
 
@@ -405,32 +384,20 @@ class StoresResourceBase(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
-        """Copy a store into a new store with the given name.
-
-        The copy keeps every file, its metadata and its indexed chunks, without
-        re-parsing or re-embedding anything. It runs in the background: both stores
-        report the progress in `copy_state`, and the new store's `status` is
-        `in_progress` until the copy completes. Neither store accepts file changes while
-        the copy runs, and the source must have no files still being processed.
-
-        Args: store_identifier: The ID or name of the store to copy.
-
-        params: The name of
-        the copy and optional description and metadata overrides.
-
-        Returns: Store: The new store.
+        """
+        Copy a store
 
         Args:
           store_identifier: The ID or name of the store to copy
 
-          name: Name for the copy. Can only contain lowercase letters, numbers, periods (.), and
-              hyphens (-).
+          name: Name of the new store. Can only contain lowercase letters, numbers, periods (.),
+              and hyphens (-).
 
-          description: Description of the copy; defaults to the source store's description
+          description: Description of the new store; the source's when omitted
 
-          metadata: Metadata for the copy; defaults to the source store's metadata
+          metadata: Metadata of the new store; the source's when omitted
 
-          tags: Tags for the copy; defaults to the source store's tags
+          tags: Tags of the new store; the source's when omitted
 
           extra_headers: Send extra headers
 
@@ -477,7 +444,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreDecideResponse:
         """
-        Answer typed questions about a state, grounded in the stores' contents.
+        Decide typed questions from store evidence
 
         Args:
           store_identifiers: IDs or names of stores
@@ -488,12 +455,9 @@ class StoresResourceBase(SyncAPIResource):
 
           top_k: Number of chunks retrieved for each question
 
-          search_options: Options for each question's search; rerank defaults to true and agentic is not
-              supported. Probabilities are comparable only between calls that use the same
-              options
+          search_options: Search configuration options; reranking is on unless disabled
 
-          state: Optional context shared by all questions, such as the subject they are about; it
-              also steers the search
+          state: Context shared by all questions: a text, an object or a list of texts.
 
           questions: The questions, keyed by name
 
@@ -545,29 +509,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreGrepResponse:
         """
-        Match store chunks against a regular expression.
-
-        Unlike `/stores/search`, this runs your regex against the literal text of each
-        chunk. Use it to find chunks containing a specific token, identifier, error
-        code, or literal phrase.
-
-        grep matches across all requested stores and returns at most `top_k` chunks in
-        total. Matches are unranked and interleaved across stores in the order
-        requested, preserving each store's result order. Pagination is not supported;
-        raise `top_k` to retrieve more matches.
-
-        Args: grep_params: Grep configuration including:
-
-        - pattern: RE2 regular expression matched against chunk text - targets: chunk
-        content groups to match (`text`, `generated`) - case_sensitive: whether the
-        pattern is case-sensitive - store_identifiers: IDs or names of the stores to
-        grep - file_ids: optional list of file IDs to filter chunks by - filters:
-        optional metadata filter conditions - top_k: number of matches to return
-
-        Returns: StoreGrepResponse containing the list of matching chunks.
-
-        Raises: HTTPException (400): If grep parameters are invalid HTTPException (404):
-        If the store is not found
+        Match store chunks against a regular expression
 
         Args:
           x_mxbai_tool_ticket: Ticket from a chat completion's `tool_tickets`, proving this call runs a tool
@@ -582,13 +524,12 @@ class StoresResourceBase(SyncAPIResource):
 
           top_k: Number of results to return
 
-          pattern: Regular expression (RE2 syntax) matched against chunk text
+          pattern: RE2 regular expression matched against chunk content.
 
-          targets: Chunk content groups to match against. `text` matches the original text of text
-              chunks; `generated` matches ingestion-derived fields (transcription, OCR text,
-              summaries).
+          targets: Chunk content groups to match against: `text` (original text) and/or `generated`
+              (OCR, transcription and summary).
 
-          case_sensitive: Whether the regular expression is case-sensitive
+          case_sensitive: Whether the pattern is case-sensitive
 
           return_metadata: Whether to return file metadata
 
@@ -639,32 +580,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreListChunksResponse:
         """
-        List store chunks purely by metadata filters — no embeddings, no semantic
-        similarity, no reranking.
-
-        Unlike `/stores/search`, this endpoint does not require a query and never runs a
-        vector lookup. It returns chunks whose file and chunk metadata satisfy
-        `filters`, optionally ordered by a numeric metadata field via `sort_by`. Useful
-        for ranked retrieval over numeric attributes (e.g. price, BPM) and for
-        reproducing the agentic `filter_chunks` tool externally.
-
-        list-chunks filters across all requested stores and returns at most `top_k`
-        chunks in total. With `sort_by`, results are ordered globally by that field.
-        Otherwise results are interleaved across stores in the order requested,
-        preserving each store's result order. Pagination is not supported; raise `top_k`
-        to retrieve more chunks.
-
-        Args: filter_params: Filter configuration including:
-
-        - store_identifiers: IDs or names of the stores to filter against - filters:
-        optional metadata filter conditions - file_ids: optional list of file IDs to
-        filter chunks by - sort_by: optional metadata field path, or `(field,
-        ascending)` tuple, for numeric ordering - top_k: number of chunks to return
-
-        Returns: StoreListChunksResponse containing the list of matching chunks.
-
-        Raises: HTTPException (400): If filter parameters are invalid HTTPException
-        (404): If the store is not found
+        List store chunks by metadata filter and numeric ranking
 
         Args:
           store_identifiers: IDs or names of stores
@@ -815,15 +731,11 @@ class StoresResourceBase(SyncAPIResource):
           query: Question to answer. If not provided, the question will be extracted from the
               passed messages.
 
-          top_k: Maximum number of results to return. When omitted or null, agentic search
-              returns all chunks selected by the agent without a final-result cap; non-agentic
-              search returns up to 10. Required when strict_top_k is true.
+          top_k: Maximum number of results to return.
 
           search_options: Search configuration options
 
-          stream: Internal: when set, the response is a server-sent event stream of the retrieved
-              chunks, live trace events, and finally the answer. Used by the Mixedbread
-              playground; not part of the documented public API.
+          stream: Whether to stream the answer
 
           instructions: Additional custom instructions (followed only when not in conflict with existing
               rules)
@@ -879,32 +791,7 @@ class StoresResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreSearchResponse:
         """
-        Perform semantic search across store chunks.
-
-        This endpoint searches through store chunks using semantic similarity matching.
-        It supports complex search queries with filters and returns relevance-scored
-        results. Agentic searches can set `stream=true` to receive live trace events as
-        server-sent events while the search runs, followed by the final search response.
-
-        For the special 'mixedbread/web' store, this endpoint performs web search using
-        a mixture of different providers instead of semantic search. Web search results
-        are always reranked for consistent scoring.
-
-        Args: search_params: Search configuration including:
-
-        - query text or embeddings - store_identifiers: List of store identifiers to
-        search - file_ids: Optional list of file IDs to filter chunks by (or tuple of
-        list and condition operator) - metadata filters - pagination parameters -
-        sorting preferences _state: API state dependency _ctx: Service context
-        dependency
-
-        Returns: StoreSearchResponse containing:
-
-        - List of matched chunks with relevance scores - Pagination details including
-        total result count
-
-        Raises: HTTPException (400): If search parameters are invalid HTTPException
-        (404): If no vector stores are found to search
+        Perform semantic search across store chunks
 
         Args:
           x_mxbai_tool_ticket: Ticket from a chat completion's `tool_tickets`, proving this call runs a tool
@@ -925,10 +812,7 @@ class StoresResourceBase(SyncAPIResource):
 
           search_options: Search configuration options
 
-          stream: When true, return the search as a server-sent event stream: live agentic-search
-              trace events when the search is agentic, and nothing before the results
-              otherwise. A successful stream ends with a search.completed event containing the
-              final search response, followed by [DONE].
+          stream: Whether to stream the agentic search results.
 
           extra_headers: Send extra headers
 
@@ -1008,12 +892,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
         """
-        Create a new vector store.
-
-        Args: vector_store_create: VectorStoreCreate object containing the name,
-        description, and metadata.
-
-        Returns: VectorStore: The response containing the created vector store details.
+        Create a store
 
         Args:
           name: Name for the new store. Can only contain lowercase letters, numbers, periods
@@ -1023,13 +902,14 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           is_public: Whether the store can be accessed by anyone with valid login credentials
 
-          license: License for public stores
+          license: The license under which the store's content may be used
 
           expires_after: Represents an expiration policy for a store.
 
           metadata: Optional metadata key-value pairs
 
-          tags: Tags for organizing stores. Trimmed, lowercased and deduplicated.
+          tags: Tags to organize the store and scope access to it. Each tag is trimmed,
+              lowercased and deduplicated.
 
           config: Configuration for a store.
 
@@ -1077,11 +957,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
         """
-        Get a store by ID or name.
-
-        Args: store_identifier: The ID or name of the store to retrieve.
-
-        Returns: Store: The response containing the store details.
+        Get a store
 
         Args:
           store_identifier: The ID or name of the store
@@ -1122,14 +998,8 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
-        """Update a store by ID or name.
-
-        Args: store_identifier: The ID or name of the store to update.
-
-        store_update:
-        StoreCreate object containing the name, description, and metadata.
-
-        Returns: Store: The response containing the updated store details.
+        """
+        Update a store
 
         Args:
           store_identifier: The ID or name of the store
@@ -1141,13 +1011,14 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           is_public: Whether the store can be accessed by anyone with valid login credentials
 
-          license: License for public stores
+          license: The license under which the store's content may be used
 
           expires_after: Represents an expiration policy for a store.
 
           metadata: Optional metadata key-value pairs
 
-          tags: New tags for the store, replacing the current ones. Send an empty list to clear.
+          tags: Replaces the store's tags when set. Each tag is trimmed, lowercased and
+              deduplicated.
 
           extra_headers: Send extra headers
 
@@ -1196,11 +1067,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[Store, AsyncCursor[Store]]:
         """
-        List all stores with optional search and tag filter.
-
-        Args: options: The pagination options, search query and tag filter.
-
-        Returns: StoreListResponse: The list of stores.
+        List stores
 
         Args:
           limit: Maximum number of items to return per page (1-100)
@@ -1260,14 +1127,10 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreDeleteResponse:
         """
-        Delete a store by ID or name.
-
-        Args: store_identifier: The ID or name of the store to delete.
-
-        Returns: Store: The response containing the deleted store details.
+        Delete a store
 
         Args:
-          store_identifier: The ID or name of the store to delete
+          store_identifier: The ID or name of the store
 
           extra_headers: Send extra headers
 
@@ -1302,32 +1165,20 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Store:
-        """Copy a store into a new store with the given name.
-
-        The copy keeps every file, its metadata and its indexed chunks, without
-        re-parsing or re-embedding anything. It runs in the background: both stores
-        report the progress in `copy_state`, and the new store's `status` is
-        `in_progress` until the copy completes. Neither store accepts file changes while
-        the copy runs, and the source must have no files still being processed.
-
-        Args: store_identifier: The ID or name of the store to copy.
-
-        params: The name of
-        the copy and optional description and metadata overrides.
-
-        Returns: Store: The new store.
+        """
+        Copy a store
 
         Args:
           store_identifier: The ID or name of the store to copy
 
-          name: Name for the copy. Can only contain lowercase letters, numbers, periods (.), and
-              hyphens (-).
+          name: Name of the new store. Can only contain lowercase letters, numbers, periods (.),
+              and hyphens (-).
 
-          description: Description of the copy; defaults to the source store's description
+          description: Description of the new store; the source's when omitted
 
-          metadata: Metadata for the copy; defaults to the source store's metadata
+          metadata: Metadata of the new store; the source's when omitted
 
-          tags: Tags for the copy; defaults to the source store's tags
+          tags: Tags of the new store; the source's when omitted
 
           extra_headers: Send extra headers
 
@@ -1374,7 +1225,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreDecideResponse:
         """
-        Answer typed questions about a state, grounded in the stores' contents.
+        Decide typed questions from store evidence
 
         Args:
           store_identifiers: IDs or names of stores
@@ -1385,12 +1236,9 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           top_k: Number of chunks retrieved for each question
 
-          search_options: Options for each question's search; rerank defaults to true and agentic is not
-              supported. Probabilities are comparable only between calls that use the same
-              options
+          search_options: Search configuration options; reranking is on unless disabled
 
-          state: Optional context shared by all questions, such as the subject they are about; it
-              also steers the search
+          state: Context shared by all questions: a text, an object or a list of texts.
 
           questions: The questions, keyed by name
 
@@ -1442,29 +1290,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreGrepResponse:
         """
-        Match store chunks against a regular expression.
-
-        Unlike `/stores/search`, this runs your regex against the literal text of each
-        chunk. Use it to find chunks containing a specific token, identifier, error
-        code, or literal phrase.
-
-        grep matches across all requested stores and returns at most `top_k` chunks in
-        total. Matches are unranked and interleaved across stores in the order
-        requested, preserving each store's result order. Pagination is not supported;
-        raise `top_k` to retrieve more matches.
-
-        Args: grep_params: Grep configuration including:
-
-        - pattern: RE2 regular expression matched against chunk text - targets: chunk
-        content groups to match (`text`, `generated`) - case_sensitive: whether the
-        pattern is case-sensitive - store_identifiers: IDs or names of the stores to
-        grep - file_ids: optional list of file IDs to filter chunks by - filters:
-        optional metadata filter conditions - top_k: number of matches to return
-
-        Returns: StoreGrepResponse containing the list of matching chunks.
-
-        Raises: HTTPException (400): If grep parameters are invalid HTTPException (404):
-        If the store is not found
+        Match store chunks against a regular expression
 
         Args:
           x_mxbai_tool_ticket: Ticket from a chat completion's `tool_tickets`, proving this call runs a tool
@@ -1479,13 +1305,12 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           top_k: Number of results to return
 
-          pattern: Regular expression (RE2 syntax) matched against chunk text
+          pattern: RE2 regular expression matched against chunk content.
 
-          targets: Chunk content groups to match against. `text` matches the original text of text
-              chunks; `generated` matches ingestion-derived fields (transcription, OCR text,
-              summaries).
+          targets: Chunk content groups to match against: `text` (original text) and/or `generated`
+              (OCR, transcription and summary).
 
-          case_sensitive: Whether the regular expression is case-sensitive
+          case_sensitive: Whether the pattern is case-sensitive
 
           return_metadata: Whether to return file metadata
 
@@ -1536,32 +1361,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreListChunksResponse:
         """
-        List store chunks purely by metadata filters — no embeddings, no semantic
-        similarity, no reranking.
-
-        Unlike `/stores/search`, this endpoint does not require a query and never runs a
-        vector lookup. It returns chunks whose file and chunk metadata satisfy
-        `filters`, optionally ordered by a numeric metadata field via `sort_by`. Useful
-        for ranked retrieval over numeric attributes (e.g. price, BPM) and for
-        reproducing the agentic `filter_chunks` tool externally.
-
-        list-chunks filters across all requested stores and returns at most `top_k`
-        chunks in total. With `sort_by`, results are ordered globally by that field.
-        Otherwise results are interleaved across stores in the order requested,
-        preserving each store's result order. Pagination is not supported; raise `top_k`
-        to retrieve more chunks.
-
-        Args: filter_params: Filter configuration including:
-
-        - store_identifiers: IDs or names of the stores to filter against - filters:
-        optional metadata filter conditions - file_ids: optional list of file IDs to
-        filter chunks by - sort_by: optional metadata field path, or `(field,
-        ascending)` tuple, for numeric ordering - top_k: number of chunks to return
-
-        Returns: StoreListChunksResponse containing the list of matching chunks.
-
-        Raises: HTTPException (400): If filter parameters are invalid HTTPException
-        (404): If the store is not found
+        List store chunks by metadata filter and numeric ranking
 
         Args:
           store_identifiers: IDs or names of stores
@@ -1712,15 +1512,11 @@ class AsyncStoresResourceBase(AsyncAPIResource):
           query: Question to answer. If not provided, the question will be extracted from the
               passed messages.
 
-          top_k: Maximum number of results to return. When omitted or null, agentic search
-              returns all chunks selected by the agent without a final-result cap; non-agentic
-              search returns up to 10. Required when strict_top_k is true.
+          top_k: Maximum number of results to return.
 
           search_options: Search configuration options
 
-          stream: Internal: when set, the response is a server-sent event stream of the retrieved
-              chunks, live trace events, and finally the answer. Used by the Mixedbread
-              playground; not part of the documented public API.
+          stream: Whether to stream the answer
 
           instructions: Additional custom instructions (followed only when not in conflict with existing
               rules)
@@ -1776,32 +1572,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreSearchResponse:
         """
-        Perform semantic search across store chunks.
-
-        This endpoint searches through store chunks using semantic similarity matching.
-        It supports complex search queries with filters and returns relevance-scored
-        results. Agentic searches can set `stream=true` to receive live trace events as
-        server-sent events while the search runs, followed by the final search response.
-
-        For the special 'mixedbread/web' store, this endpoint performs web search using
-        a mixture of different providers instead of semantic search. Web search results
-        are always reranked for consistent scoring.
-
-        Args: search_params: Search configuration including:
-
-        - query text or embeddings - store_identifiers: List of store identifiers to
-        search - file_ids: Optional list of file IDs to filter chunks by (or tuple of
-        list and condition operator) - metadata filters - pagination parameters -
-        sorting preferences _state: API state dependency _ctx: Service context
-        dependency
-
-        Returns: StoreSearchResponse containing:
-
-        - List of matched chunks with relevance scores - Pagination details including
-        total result count
-
-        Raises: HTTPException (400): If search parameters are invalid HTTPException
-        (404): If no vector stores are found to search
+        Perform semantic search across store chunks
 
         Args:
           x_mxbai_tool_ticket: Ticket from a chat completion's `tool_tickets`, proving this call runs a tool
@@ -1822,10 +1593,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           search_options: Search configuration options
 
-          stream: When true, return the search as a server-sent event stream: live agentic-search
-              trace events when the search is agentic, and nothing before the results
-              otherwise. A successful stream ends with a search.completed event containing the
-              final search response, followed by [DONE].
+          stream: Whether to stream the agentic search results.
 
           extra_headers: Send extra headers
 

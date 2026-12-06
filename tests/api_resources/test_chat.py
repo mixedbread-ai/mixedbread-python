@@ -44,42 +44,9 @@ class TestChat:
                     "store_identifiers": ["string"],
                     "type": "search_corpus",
                     "filters": {
-                        "all": [
-                            {
-                                "key": "price",
-                                "operator": "gt",
-                                "value": "100",
-                            },
-                            {
-                                "key": "color",
-                                "operator": "eq",
-                                "value": "red",
-                            },
-                        ],
-                        "any": [
-                            {
-                                "key": "price",
-                                "operator": "gt",
-                                "value": "100",
-                            },
-                            {
-                                "key": "color",
-                                "operator": "eq",
-                                "value": "red",
-                            },
-                        ],
-                        "none": [
-                            {
-                                "key": "price",
-                                "operator": "gt",
-                                "value": "100",
-                            },
-                            {
-                                "key": "color",
-                                "operator": "eq",
-                                "value": "red",
-                            },
-                        ],
+                        "all": [{}],
+                        "any": [{}],
+                        "none": [{}],
                     },
                     "score_threshold": 0,
                     "citations": True,
@@ -176,42 +143,9 @@ class TestAsyncChat:
                     "store_identifiers": ["string"],
                     "type": "search_corpus",
                     "filters": {
-                        "all": [
-                            {
-                                "key": "price",
-                                "operator": "gt",
-                                "value": "100",
-                            },
-                            {
-                                "key": "color",
-                                "operator": "eq",
-                                "value": "red",
-                            },
-                        ],
-                        "any": [
-                            {
-                                "key": "price",
-                                "operator": "gt",
-                                "value": "100",
-                            },
-                            {
-                                "key": "color",
-                                "operator": "eq",
-                                "value": "red",
-                            },
-                        ],
-                        "none": [
-                            {
-                                "key": "price",
-                                "operator": "gt",
-                                "value": "100",
-                            },
-                            {
-                                "key": "color",
-                                "operator": "eq",
-                                "value": "red",
-                            },
-                        ],
+                        "all": [{}],
+                        "any": [{}],
+                        "none": [{}],
                     },
                     "score_threshold": 0,
                     "citations": True,

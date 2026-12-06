@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by sdkgen. See CONTRIBUTING.md for details.
 
-from typing import List, Union, Optional
+from typing import List, Union
 from typing_extensions import Literal, Annotated, TypeAlias
 
 from .._utils import PropertyInfo
@@ -19,7 +19,9 @@ Data: TypeAlias = Annotated[
 
 
 class StoreGrepResponse(BaseModel):
-    object: Optional[Literal["list"]] = None
+    """The grep response."""
+
+    object: Literal["list"]
     """The object type of the response"""
 
     data: List[Data]

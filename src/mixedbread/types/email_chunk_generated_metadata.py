@@ -38,6 +38,7 @@ class EmailChunkGeneratedMetadata(BaseModel):
     bcc_emails: Optional[List[str]] = None
 
     date: Optional[str] = None
+    """ISO 8601 in UTC, so it sorts and range-filters as a string."""
 
     attachment_names: Optional[List[str]] = None
 

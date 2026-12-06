@@ -29,6 +29,8 @@ class Embedding(BaseModel):
 
 
 class MultiEncodingEmbedding(BaseModel):
+    """One embedding in several encoding formats."""
+
     embedding: Embedding
     """
     The encoded embedding data by encoding format.Returned, if more than one
@@ -38,5 +40,5 @@ class MultiEncodingEmbedding(BaseModel):
     index: int
     """The index of the embedding."""
 
-    object: Optional[Literal["embedding_dict"]] = None
+    object: Literal["embedding_dict"]
     """The object type of the embedding."""

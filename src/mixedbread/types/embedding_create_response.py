@@ -13,6 +13,8 @@ __all__ = ["EmbeddingCreateResponse"]
 
 
 class EmbeddingCreateResponse(BaseModel):
+    """The embeddings of a request."""
+
     usage: Usage
     """The usage of the model"""
 
@@ -22,7 +24,7 @@ class EmbeddingCreateResponse(BaseModel):
     data: Union[List[Embedding], List[MultiEncodingEmbedding]]
     """The created embeddings."""
 
-    object: Optional[Literal["list"]] = None
+    object: Literal["list"]
     """The object type of the response"""
 
     normalized: bool

@@ -148,6 +148,8 @@ AnswersValue: TypeAlias = Annotated[
 
 
 class StoreDecideResponse(BaseModel):
+    """The decisions and their token usage."""
+
     answers: Dict[str, AnswersValue]
     """The answers, keyed by question name"""
 

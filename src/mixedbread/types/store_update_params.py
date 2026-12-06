@@ -25,7 +25,7 @@ class StoreUpdateParams(TypedDict, total=False):
     """Whether the store can be accessed by anyone with valid login credentials"""
 
     license: Optional[str]
-    """License for public stores"""
+    """The license under which the store's content may be used"""
 
     expires_after: Optional[ExpiresAfterParam]
     """Represents an expiration policy for a store."""
@@ -34,4 +34,7 @@ class StoreUpdateParams(TypedDict, total=False):
     """Optional metadata key-value pairs"""
 
     tags: Optional[SequenceNotStr[str]]
-    """New tags for the store, replacing the current ones. Send an empty list to clear."""
+    """Replaces the store's tags when set.
+
+    Each tag is trimmed, lowercased and deduplicated.
+    """

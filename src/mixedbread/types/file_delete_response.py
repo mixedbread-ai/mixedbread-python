@@ -9,11 +9,13 @@ __all__ = ["FileDeleteResponse"]
 
 
 class FileDeleteResponse(BaseModel):
+    """A deleted file (or an aborted upload)."""
+
     id: str
     """The ID of the deleted file"""
 
     deleted: Optional[bool] = None
     """Whether the file was deleted"""
 
-    object: Optional[Literal["file"]] = None
+    object: Literal["file"]
     """The type of the deleted object"""

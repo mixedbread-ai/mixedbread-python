@@ -6,7 +6,5 @@ __all__ = ["AudioURL"]
 
 
 class AudioURL(BaseModel):
-    """Model for audio URL validation."""
-
     url: str
     """The audio URL. Can be either a URL or a Data URI."""

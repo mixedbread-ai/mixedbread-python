@@ -12,7 +12,11 @@ Contextualization: TypeAlias = Union[bool, ContextualizationConfig]
 
 
 class StoreConfig(BaseModel):
-    """Configuration for a store."""
+    """Configuration for a store.
+
+    Unknown keys of the stored config (the copy marker, the removed
+    learned-scoring-function keys) are ignored.
+    """
 
     contextualization: Optional[Contextualization] = None
-    """Include additional context when embedding chunks."""
+    """Contextualize files with metadata"""

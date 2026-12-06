@@ -30,7 +30,7 @@ class ParsingJob(BaseModel):
     """The error of the job"""
 
     result: Optional[DocumentParserResult] = None
-    """The public result of a parsing job."""
+    """The result of the job"""
 
     started_at: Optional[datetime] = None
     """The started time of the job"""

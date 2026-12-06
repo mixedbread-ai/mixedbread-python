@@ -36,7 +36,7 @@ class TestFiles:
             metadata={},
             config={"parsing_strategy": "fast"},
             external_id="external_id",
-            overwrite=False,
+            overwrite=True,
             file_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             experimental={"parsing_strategy": "fast"},
         )
@@ -201,50 +201,17 @@ class TestFiles:
     def test_method_list_with_all_params(self, client: Mixedbread) -> None:
         file = client.stores.files.list(
             store_identifier="store_identifier",
-            limit=10,
-            after="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            before="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            include_total=False,
+            limit=1,
+            after="after",
+            before="before",
+            include_total=True,
             sort_by="created_at",
-            sort_order="desc",
+            sort_order="asc",
             statuses=["pending"],
             metadata_filter={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
             q="x",
         )
@@ -350,7 +317,7 @@ class TestAsyncFiles:
             metadata={},
             config={"parsing_strategy": "fast"},
             external_id="external_id",
-            overwrite=False,
+            overwrite=True,
             file_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             experimental={"parsing_strategy": "fast"},
         )
@@ -515,50 +482,17 @@ class TestAsyncFiles:
     async def test_method_list_with_all_params(self, async_client: AsyncMixedbread) -> None:
         file = await async_client.stores.files.list(
             store_identifier="store_identifier",
-            limit=10,
-            after="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            before="eyJjcmVhdGVkX2F0IjoiMjAyNC0xMi0zMVQyMzo1OTo1OS4wMDBaIiwiaWQiOiJhYmMxMjMifQ==",
-            include_total=False,
+            limit=1,
+            after="after",
+            before="before",
+            include_total=True,
             sort_by="created_at",
-            sort_order="desc",
+            sort_order="asc",
             statuses=["pending"],
             metadata_filter={
-                "all": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "any": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
-                "none": [
-                    {
-                        "key": "price",
-                        "operator": "gt",
-                        "value": "100",
-                    },
-                    {
-                        "key": "color",
-                        "operator": "eq",
-                        "value": "red",
-                    },
-                ],
+                "all": [{}],
+                "any": [{}],
+                "none": [{}],
             },
             q="x",
         )

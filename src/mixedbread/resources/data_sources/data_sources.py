@@ -130,7 +130,7 @@ class DataSourcesResource(SyncAPIResource):
 
           metadata: The metadata of the data source
 
-          auth_params: Base class for OAuth2 create or update parameters.
+          auth_params: The authentication parameters of the data source. Linear only supports OAuth2.
 
           extra_headers: Send extra headers
 
@@ -296,7 +296,7 @@ class DataSourcesResource(SyncAPIResource):
 
           metadata: The metadata of the data source
 
-          auth_params: Base class for OAuth2 create or update parameters.
+          auth_params: The authentication parameters of the data source. Linear only supports OAuth2.
 
           extra_headers: Send extra headers
 
@@ -537,7 +537,7 @@ class AsyncDataSourcesResource(AsyncAPIResource):
 
           metadata: The metadata of the data source
 
-          auth_params: Base class for OAuth2 create or update parameters.
+          auth_params: The authentication parameters of the data source. Linear only supports OAuth2.
 
           extra_headers: Send extra headers
 
@@ -703,7 +703,7 @@ class AsyncDataSourcesResource(AsyncAPIResource):
 
           metadata: The metadata of the data source
 
-          auth_params: Base class for OAuth2 create or update parameters.
+          auth_params: The authentication parameters of the data source. Linear only supports OAuth2.
 
           extra_headers: Send extra headers
 

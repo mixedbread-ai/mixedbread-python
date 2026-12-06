@@ -46,7 +46,7 @@ class LinearDataSource(TypedDict, total=False):
     """The metadata of the data source"""
 
     auth_params: Optional[Oauth2Params]
-    """Base class for OAuth2 create or update parameters."""
+    """The authentication parameters of the data source. Linear only supports OAuth2."""
 
 
 DataSourceUpdateParams: TypeAlias = Union[NotionDataSource, LinearDataSource]

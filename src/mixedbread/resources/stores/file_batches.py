@@ -57,14 +57,7 @@ class FileBatchesResourceBase(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFileBatch:
         """
-        Add already uploaded files to a store in one call, for backfills.
-
-        Each item takes one token from a rate limit of its own, at the same limits as
-        file uploads. A batch never replaces a file: one already in the store (same file
-        ID or external ID), in any status, comes back with
-        `store_file_already_exists_error`. To retry a failed file, delete it first; to
-        update a file, use the single-file endpoint. Each item is checked on its own:
-        one rejected item is reported in `data` without failing the others.
+        Add files to store in a batch
 
         Args:
           store_identifier: The ID or name of the store
@@ -124,14 +117,7 @@ class AsyncFileBatchesResourceBase(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StoreFileBatch:
         """
-        Add already uploaded files to a store in one call, for backfills.
-
-        Each item takes one token from a rate limit of its own, at the same limits as
-        file uploads. A batch never replaces a file: one already in the store (same file
-        ID or external ID), in any status, comes back with
-        `store_file_already_exists_error`. To retry a failed file, delete it first; to
-        update a file, use the single-file endpoint. Each item is checked on its own:
-        one rejected item is reported in `data` without failing the others.
+        Add files to store in a batch
 
         Args:
           store_identifier: The ID or name of the store

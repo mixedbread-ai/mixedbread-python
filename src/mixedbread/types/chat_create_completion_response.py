@@ -159,17 +159,11 @@ class Choice(BaseModel):
 
 
 class UsagePromptTokensDetails(BaseModel):
-    """Breakdown of the prompt tokens, as in the OpenAI usage object."""
-
     cached_tokens: Optional[int] = None
-    """Prompt tokens served from the cache; part of prompt_tokens, not extra"""
 
 
 class UsageCompletionTokensDetails(BaseModel):
-    """Breakdown of the completion tokens, as in the OpenAI usage object."""
-
     reasoning_tokens: Optional[int] = None
-    """Tokens of the hosted loop's narration; part of completion_tokens, not extra"""
 
 
 class Usage(BaseModel):
@@ -180,10 +174,8 @@ class Usage(BaseModel):
     total_tokens: Optional[int] = None
 
     prompt_tokens_details: Optional[UsagePromptTokensDetails] = None
-    """Breakdown of the prompt tokens, as in the OpenAI usage object."""
 
     completion_tokens_details: Optional[UsageCompletionTokensDetails] = None
-    """Breakdown of the completion tokens, as in the OpenAI usage object."""
 
 
 class HostedToolCallSearchCorpusCallItemMetadataFilter(BaseModel):
@@ -210,11 +202,7 @@ class HostedToolCallSearchCorpusCallItemError(BaseModel):
 
 
 class HostedToolCallSearchCorpusCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["search_corpus_call"]] = None
 
@@ -260,11 +248,7 @@ class HostedToolCallGrepCallItemError(BaseModel):
 
 
 class HostedToolCallGrepCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["grep_call"]] = None
 
@@ -314,11 +298,7 @@ class HostedToolCallFilterChunksCallItemError(BaseModel):
 
 
 class HostedToolCallFilterChunksCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["filter_chunks_call"]] = None
 
@@ -351,11 +331,7 @@ class HostedToolCallInspectMetadataCallItemError(BaseModel):
 
 
 class HostedToolCallInspectMetadataCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["inspect_metadata_call"]] = None
 
@@ -380,11 +356,7 @@ class HostedToolCallGetChunksCallItemError(BaseModel):
 
 
 class HostedToolCallGetChunksCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["get_chunks_call"]] = None
 
@@ -424,11 +396,7 @@ class HostedToolCallStoreSearchCallItemError(BaseModel):
 
 
 class HostedToolCallStoreSearchCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["store_search_call"]] = None
 
@@ -474,11 +442,7 @@ class HostedToolCallStoreGrepCallItemError(BaseModel):
 
 
 class HostedToolCallStoreGrepCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["store_grep_call"]] = None
 
@@ -528,11 +492,7 @@ class HostedToolCallStoreListChunksCallItemError(BaseModel):
 
 
 class HostedToolCallStoreListChunksCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["store_list_chunks_call"]] = None
 
@@ -565,11 +525,7 @@ class HostedToolCallMetadataFacetsCallItemError(BaseModel):
 
 
 class HostedToolCallMetadataFacetsCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["store_metadata_facets_call"]] = None
 
@@ -605,11 +561,7 @@ class HostedToolCallListStoresCallItemError(BaseModel):
 
 
 class HostedToolCallListStoresCallItem(BaseModel):
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     type: Optional[Literal["list_stores_call"]] = None
 
@@ -679,41 +631,31 @@ ContextManagementAppliedEdit: TypeAlias = Annotated[
 
 
 class ContextManagement(BaseModel):
-    """Context edits applied while serving one request (Mixedbread extension).
-
-    Only ever emitted non-empty: a request whose context was never edited carries no
-    `context_management` object at all.
-    """
+    """Context edits applied while serving this request; null when never edited."""
 
     applied_edits: List[ContextManagementAppliedEdit]
 
 
 class ToolTicket(BaseModel):
-    """One short-lived ticket per client-executed tool call (Mixedbread extension).
-
-    Send the matching ticket as the X-Mxbai-Tool-Ticket header on the store search
-    or grep you run for that call, and it bills at the discounted agent rate. Each
-    ticket redeems once.
-    """
+    """Proof that one client-executed tool call belongs to this completion."""
 
     tool_call_id: str
-    """ID of the tool call in `choices[].message.tool_calls` this covers"""
 
     ticket: str
-    """Opaque token to send as the X-Mxbai-Tool-Ticket header"""
 
     expires_at: int
-    """Unix timestamp after which the ticket no longer redeems"""
 
 
 class TranscriptSystemMessageContentUnionMember1(BaseModel):
+    """One text part of a message's content."""
+
     type: Optional[Literal["text"]] = None
 
     text: str
 
 
 class TranscriptSystemMessage(BaseModel):
-    """Complete stored conversation transcript when requested through include"""
+    """Complete stored conversation transcript when requested through include."""
 
     role: Literal["system"]
 
@@ -721,13 +663,15 @@ class TranscriptSystemMessage(BaseModel):
 
 
 class TranscriptDeveloperMessageContentUnionMember1(BaseModel):
+    """One text part of a message's content."""
+
     type: Optional[Literal["text"]] = None
 
     text: str
 
 
 class TranscriptDeveloperMessage(BaseModel):
-    """Complete stored conversation transcript when requested through include"""
+    """Complete stored conversation transcript when requested through include."""
 
     role: Literal["developer"]
 
@@ -735,13 +679,15 @@ class TranscriptDeveloperMessage(BaseModel):
 
 
 class TranscriptUserMessageContentUnionMember1(BaseModel):
+    """One text part of a message's content."""
+
     type: Optional[Literal["text"]] = None
 
     text: str
 
 
 class TranscriptUserMessage(BaseModel):
-    """Complete stored conversation transcript when requested through include"""
+    """Complete stored conversation transcript when requested through include."""
 
     role: Literal["user"]
 
@@ -749,6 +695,8 @@ class TranscriptUserMessage(BaseModel):
 
 
 class TranscriptAssistantMessageOutputContentUnionMember1(BaseModel):
+    """One text part of a message's content."""
+
     type: Optional[Literal["text"]] = None
 
     text: str
@@ -819,7 +767,7 @@ TranscriptAssistantMessageOutputAnnotation: TypeAlias = Annotated[
 
 
 class TranscriptAssistantMessageOutput(BaseModel):
-    """Complete stored conversation transcript when requested through include"""
+    """Complete stored conversation transcript when requested through include."""
 
     role: Literal["assistant"]
 
@@ -833,13 +781,15 @@ class TranscriptAssistantMessageOutput(BaseModel):
 
 
 class TranscriptToolMessageContentUnionMember1(BaseModel):
+    """One text part of a message's content."""
+
     type: Optional[Literal["text"]] = None
 
     text: str
 
 
 class TranscriptToolMessage(BaseModel):
-    """Complete stored conversation transcript when requested through include"""
+    """Complete stored conversation transcript when requested through include."""
 
     role: Literal["tool"]
 
@@ -878,32 +828,15 @@ class ChatCreateCompletionResponse(BaseModel):
     metadata: Optional[Dict[str, str]] = None
 
     title: Optional[str] = None
-    """
-    Short display title of the conversation this completion belongs to (Mixedbread
-    extension)
-    """
+    """Short display title of the conversation this completion belongs to."""
 
     hosted_tool_calls: Optional[List[HostedToolCall]] = None
-    """
-    Server-side hosted tool executions of this completion (Mixedbread extension);
-    chunk results ride along only for requested include keys, e.g.
-    search_corpus_call.results
-    """
+    """Server-side hosted tool executions of this completion."""
 
     context_management: Optional[ContextManagement] = None
-    """Context edits applied while serving one request (Mixedbread extension).
-
-    Only ever emitted non-empty: a request whose context was never edited carries no
-    `context_management` object at all.
-    """
+    """Context edits applied while serving this request; null when never edited."""
 
     tool_tickets: Optional[List[ToolTicket]] = None
-    """One short-lived ticket per client-executed tool call (Mixedbread extension).
-
-    Send the matching ticket as the X-Mxbai-Tool-Ticket header on the store search
-    or grep you run for that call, and it bills at the discounted agent rate. Each
-    ticket redeems once.
-    """
 
     transcript: Optional[List[Transcript]] = None
-    """Complete stored conversation transcript when requested through include"""
+    """Complete stored conversation transcript when requested through include."""

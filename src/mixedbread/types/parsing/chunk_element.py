@@ -18,7 +18,7 @@ class ChunkElement(BaseModel):
     confidence: float
     """The confidence score of the extraction"""
 
-    bbox: List[object]
+    bbox: List[float]
     """The bounding box coordinates [x1, y1, x2, y2]"""
 
     page: int
@@ -54,7 +54,10 @@ class ChunkElement(BaseModel):
             "signature",
         ]
     ] = None
-    """Layout categories of extracted elements, finer than their type."""
+    """Finer layout category of the region (e.g.
+
+    caption, chart, formula); null for results parsed before categories existed
+    """
 
     heading_level: Optional[int] = None
     """Section heading level, 1 = top level; set on section-header elements"""

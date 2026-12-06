@@ -1,7 +1,7 @@
 # File generated from our OpenAPI spec by sdkgen. See CONTRIBUTING.md for details.
 
 import builtins
-from typing import TYPE_CHECKING, Dict, List, Union, Optional
+from typing import TYPE_CHECKING, Dict, List, Union
 from typing_extensions import Literal, Annotated, TypeAlias
 
 from pydantic import Field as FieldInfo
@@ -22,7 +22,9 @@ Data: TypeAlias = Annotated[
 
 
 class StoreSearchResponse(BaseModel):
-    object: Optional[Literal["list"]] = None
+    """The search response."""
+
+    object: Literal["list"]
     """The object type of the response"""
 
     data: List[Data]
