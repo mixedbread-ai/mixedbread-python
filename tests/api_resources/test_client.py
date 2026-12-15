@@ -103,7 +103,7 @@ class TestClient:
     @parametrize
     def test_method_rerank_with_all_params(self, client: Mixedbread) -> None:
         client_ = client.rerank(
-            model="mixedbread-ai/mxbai-rerank-v3.1-listwise",
+            model="mixedbread-ai/mxbai-rerank-v4",
             query="What are the key features of the Mixedbread embedding model?",
             input=["string"],
             rank_fields=["string"],
@@ -227,7 +227,7 @@ class TestAsyncClient:
     @parametrize
     async def test_method_rerank_with_all_params(self, async_client: AsyncMixedbread) -> None:
         client = await async_client.rerank(
-            model="mixedbread-ai/mxbai-rerank-v3.1-listwise",
+            model="mixedbread-ai/mxbai-rerank-v4",
             query="What are the key features of the Mixedbread embedding model?",
             input=["string"],
             rank_fields=["string"],
