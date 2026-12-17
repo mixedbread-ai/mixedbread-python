@@ -278,6 +278,7 @@ class StoresResourceBase(SyncAPIResource):
         include_total: bool | Omit = omit,
         q: Optional[str] | Omit = omit,
         tags: Optional[SequenceNotStr[str]] | Omit = omit,
+        managed: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -303,6 +304,9 @@ class StoresResourceBase(SyncAPIResource):
 
           tags: Only return stores that carry every one of these tags
 
+          managed: `true` returns only stores an integration manages, `false` only the others:
+              stores you create and stores several integration connections feed
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -327,6 +331,7 @@ class StoresResourceBase(SyncAPIResource):
                         "include_total": include_total,
                         "q": q,
                         "tags": tags,
+                        "managed": managed,
                     },
                     store_list_params.StoreListParams,
                 ),
@@ -1059,6 +1064,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
         include_total: bool | Omit = omit,
         q: Optional[str] | Omit = omit,
         tags: Optional[SequenceNotStr[str]] | Omit = omit,
+        managed: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1084,6 +1090,9 @@ class AsyncStoresResourceBase(AsyncAPIResource):
 
           tags: Only return stores that carry every one of these tags
 
+          managed: `true` returns only stores an integration manages, `false` only the others:
+              stores you create and stores several integration connections feed
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1108,6 +1117,7 @@ class AsyncStoresResourceBase(AsyncAPIResource):
                         "include_total": include_total,
                         "q": q,
                         "tags": tags,
+                        "managed": managed,
                     },
                     store_list_params.StoreListParams,
                 ),

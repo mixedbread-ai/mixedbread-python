@@ -34,3 +34,9 @@ class StoreListParams(TypedDict, total=False):
 
     tags: Optional[SequenceNotStr[str]]
     """Only return stores that carry every one of these tags"""
+
+    managed: Optional[bool]
+    """
+    `true` returns only stores an integration manages, `false` only the others:
+    stores you create and stores several integration connections feed
+    """

@@ -183,6 +183,7 @@ class TestStores:
             include_total=True,
             q="x",
             tags=["string"],
+            managed=True,
         )
         assert_matches_type(SyncCursor[Store], store, path=["response"])
 
@@ -841,6 +842,7 @@ class TestAsyncStores:
             include_total=True,
             q="x",
             tags=["string"],
+            managed=True,
         )
         assert_matches_type(AsyncCursor[Store], store, path=["response"])
 
