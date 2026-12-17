@@ -78,7 +78,7 @@ __all__ = [
 
 ENVIRONMENTS: Dict[str, str] = {
     "production": "https://api.mixedbread.com",
-    "development": "https://api.dev.mixedbread.com",
+    "development": "https://api.staging.mixedbread.com",
     "local": "http://127.0.0.1:8000",
 }
 
